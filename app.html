@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Meu Espaço</title>
+
+<!-- PWA -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#FF8B6E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meu Espaço">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+
+<!-- Segurança -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; connect-src 'self' https://*.workers.dev; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:ital,wght@0,300..600;1,300..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A0F0A;
+  --ink-2:#221511;
+  --paper:#F5E8DC;
+  --paper-2:#D9C6B0;
+  --paper-3:#A8927A;
+  --paper-4:#6B5A48;
+  --paper-5:#3A2E25;
+  --rule:rgba(255,200,170,.10);
+  --rule-2:rgba(255,200,170,.18);
+  --surface:rgba(28,18,14,.55);
+  --surface-2:rgba(40,26,20,.65);
+  --glass:rgba(20,12,9,.62);
+  --glass-2:rgba(34,22,17,.72);
+  --glass-bd:rgba(255,210,180,.10);
+  --coral:#FF8B6E;
+  --coral-2:#FF6F4D;
+  --coral-soft:#FFB59A;
+  --peach:#FFD0B5;
+  --vermillion:#FF8B6E;
+  --ember:#E25E4E;
+  --moss:#9FC97F;
+  --gold:#E8B14D;
+  --pink:#F472B6;
+  --serif:'Fraunces',ui-serif,Georgia,serif;
+  --sans:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:var(--sans);
+  color:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"ss01","ss02","cv11";
+  display:flex;
+  position:relative;
+  background:
+    radial-gradient(ellipse 80% 60% at 80% 0%, rgba(255,139,110,.28) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 10% 110%, rgba(232,177,77,.18) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 80% at 100% 100%, rgba(155,70,40,.32) 0%, transparent 60%),
+    linear-gradient(180deg, #2A1610 0%, #1A0D08 45%, #150A06 100%);
+}
+
+/* paper grain overlay */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .85 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* scrollbars */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#2A211B;border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:#3A2F28}
+
+/* typography utilities */
+.serif{font-family:var(--serif);font-feature-settings:"ss01","ss02","ss03","cv11"}
+.italic{font-style:italic}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.lbl{font-family:var(--mono);text-transform:uppercase;letter-spacing:.18em;font-size:10px;font-weight:500;color:var(--paper-3)}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.22em;font-size:9px;font-weight:500;color:var(--paper-4)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:400}
+
+/* rules */
+.rule{height:1px;background:var(--rule);width:100%}
+.rule-thick{height:1px;background:var(--paper-4);width:100%}
+.vrule{width:1px;background:var(--rule);align-self:stretch}
+
+/* ════════ SIDEBAR ════════ */
+aside{
+  width:240px;flex-shrink:0;
+  background:var(--glass);
+  backdrop-filter:blur(24px) saturate(1.4);
+  -webkit-backdrop-filter:blur(24px) saturate(1.4);
+  border-right:1px solid var(--glass-bd);
+  display:flex;flex-direction:column;
+  padding:32px 0 24px;
+  position:relative;
+}
+
+.brand{padding:0 28px 28px;border-bottom:1px solid var(--glass-bd);margin-bottom:18px}
+.brand-mark{font-family:var(--serif);font-style:italic;font-weight:300;font-size:30px;line-height:.9;letter-spacing:-.02em;color:var(--paper)}
+.brand-mark em{font-style:italic;color:var(--coral);font-weight:400}
+.brand-sub{margin-top:8px;font-family:var(--mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--paper-4)}
+
+.nav-list{padding:0 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 16px;cursor:pointer;border-radius:999px;
+  font-family:var(--sans);font-size:13px;
+  color:var(--paper-3);font-weight:500;
+  position:relative;transition:all .2s ease;
+}
+.nav-num{font-family:var(--mono);font-size:9px;color:var(--paper-5);width:18px;flex-shrink:0;letter-spacing:.05em}
+.nav-name{flex:1}
+.nav-item:hover{color:var(--paper);background:rgba(255,139,110,.06)}
+.nav-item:hover .nav-num{color:var(--paper-3)}
+.nav-item.active{color:var(--ink);background:var(--coral);font-weight:600;box-shadow:0 4px 14px rgba(255,139,110,.4)}
+.nav-item.active .nav-num{color:rgba(20,12,9,.55)}
+
+.foot{padding:0 28px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--paper-5);line-height:1.6}
+.foot .stamp{color:var(--paper-3)}
+
+/* ════════ MAIN ════════ */
+main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--ink)}
+.view{display:none;flex-direction:column;flex:1;min-height:0;animation:fadeIn .35s ease}
+.view.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding:38px 44px 24px;
+  flex-shrink:0;
+  position:relative;
+}
+.head::after{content:'';position:absolute;left:44px;right:44px;bottom:0;height:1px;background:var(--rule)}
+.head-left{display:flex;flex-direction:column;gap:8px}
+.head-meta{display:flex;align-items:center;gap:10px}
+.head-meta .dot{width:6px;height:6px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px var(--coral)}
+.head-title{font-family:var(--serif);font-style:italic;font-weight:300;font-size:54px;line-height:.95;letter-spacing:-.02em;color:var(--paper)}
+.head-title em{font-style:normal;font-weight:600;color:var(--coral);letter-spacing:-.03em}
+.head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+.scroll{flex:1;overflow-y:auto;padding:28px 44px 60px}
+
+/* buttons */
+.btn{
+  font-family:var(--sans);font-size:12px;letter-spacing:.02em;
+  background:transparent;color:var(--paper);border:1px solid var(--glass-bd);
+  padding:9px 18px;cursor:pointer;transition:all .18s ease;
+  display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:500;
+}
+.btn:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn-v{background:var(--coral);color:var(--ink);border-color:var(--coral);font-weight:600;box-shadow:0 4px 16px rgba(255,139,110,.35)}
+.btn-v:hover{background:var(--coral-2);border-color:var(--coral-2);color:var(--ink);transform:translateY(-1px);box-shadow:0 6px 22px rgba(255,139,110,.5)}
+.btn-ghost{border-color:var(--glass-bd);color:var(--paper-2);background:var(--glass)}
+.btn-ghost:hover{background:var(--glass-2);color:var(--paper);border-color:var(--rule-2)}
+.btn-tab{padding:6px 14px;font-size:11px;border-color:var(--glass-bd);color:var(--paper-3);background:var(--glass)}
+.btn-tab:hover{background:var(--glass-2);color:var(--paper)}
+.btn-tab.on{color:var(--ink);background:var(--coral);border-color:var(--coral);font-weight:600}
+.btn-tab.on:hover{background:var(--coral-2);color:var(--ink)}
+
+.icobtn{background:none;border:none;cursor:pointer;color:var(--paper-4);font-family:var(--serif);font-size:24px;line-height:1;padding:4px 8px;transition:color .15s}
+.icobtn:hover{color:var(--paper)}
+.delbtn{background:transparent;border:1px solid var(--glass-bd);cursor:pointer;color:var(--paper-3);font-family:var(--mono);font-size:11px;padding:5px 10px;transition:all .15s;letter-spacing:.05em;border-radius:999px}
+.delbtn:hover{color:var(--paper);background:var(--ember);border-color:var(--ember)}
+.donebtn{background:transparent;border:1px solid rgba(159,201,127,.4);cursor:pointer;color:var(--moss);font-family:var(--mono);font-size:11px;padding:5px 10px;transition:all .15s;letter-spacing:.05em;border-radius:999px}
+.donebtn:hover{background:var(--moss);color:var(--ink);border-color:var(--moss)}
+.grp-btn{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;background:transparent;color:var(--paper-3);border:1px solid var(--glass-bd);cursor:pointer;transition:all .15s;border-radius:999px}
+.grp-btn:hover{color:var(--paper);border-color:var(--paper-3)}
+.grp-btn.on{color:var(--ink);background:var(--coral);border-color:var(--coral);font-weight:600}
+
+/* form inputs */
+label{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-3);display:block;margin-bottom:8px;font-weight:600}
+input,textarea,select{
+  width:100%;background:var(--ink-2);border:1px solid var(--glass-bd);border-radius:12px;
+  color:var(--paper);padding:11px 14px;outline:none;
+  font-family:var(--sans);font-size:14px;font-weight:400;
+  transition:border-color .18s,background .18s;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--coral);background:rgba(20,12,9,.8)}
+input[type="date"],input[type="time"]{font-family:var(--mono);font-size:13px;color-scheme:dark}
+select{font-family:var(--sans);appearance:none;cursor:pointer;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23A8927A' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+select option{background:var(--ink);color:var(--paper)}
+textarea{resize:none;line-height:1.5}
+
+/* ════════ DASHBOARD ════════ */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 36px}
+.stat-cell{padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px;position:relative;
+  background:var(--glass);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+  border:1px solid var(--glass-bd);border-radius:22px;
+  box-shadow:0 8px 28px rgba(0,0,0,.22);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.stat-cell:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.32)}
+.stat-cell .stat-idx{position:absolute;top:14px;right:16px;font-family:var(--mono);font-size:9px;color:var(--paper-5);letter-spacing:.15em}
+.stat-cell .stat-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-3)}
+.stat-cell .stat-val{font-family:var(--serif);font-style:italic;font-weight:400;font-size:36px;line-height:1.05;letter-spacing:-.02em;color:var(--paper)}
+.stat-cell .stat-val.num{font-family:var(--mono);font-style:normal;font-size:32px;font-weight:300;letter-spacing:-.01em}
+.stat-cell .stat-val.urgent{color:var(--coral)}
+.stat-cell .stat-val.gold{color:var(--gold)}
+.stat-cell .stat-foot{font-family:var(--mono);font-size:10px;color:var(--paper-4);letter-spacing:.05em;margin-top:auto}
+
+.col-2{display:grid;grid-template-columns:1fr 1px 1fr;gap:0}
+.col-2 .col-rule{background:var(--rule)}
+.col-pane{padding:0 32px}
+.col-pane:first-child{padding-left:0}
+.col-pane:last-child{padding-right:0}
+.col-hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.col-hd .ttl{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;letter-spacing:-.01em}
+.col-hd .ttl em{font-style:normal;color:var(--vermillion)}
+
+.item{padding:14px 0;border-bottom:1px solid var(--rule);display:flex;align-items:flex-start;gap:14px}
+.item:last-child{border-bottom:none}
+.item-mark{flex-shrink:0;width:18px;font-family:var(--mono);font-size:10px;color:var(--paper-4);padding-top:2px}
+.item-body{flex:1;min-width:0}
+.item-ttl{font-size:14px;line-height:1.35;color:var(--paper);font-weight:400}
+.item-sub{font-family:var(--mono);font-size:10px;color:var(--paper-4);margin-top:3px;letter-spacing:.05em}
+.item-action{flex-shrink:0}
+.empty-state{padding:24px 0;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--paper-5)}
+
+/* ── interactivity ── */
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.item,.tf-row,.tr-card,.gs-row{animation:rowIn .35s ease backwards;position:relative;transition:transform .18s ease,box-shadow .18s ease,border-color .15s ease;margin-bottom:10px}
+.item{cursor:pointer;padding:14px 18px;border-radius:14px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--glass-bd)}
+.item:hover{transform:translateY(-2px);border-color:rgba(255,139,110,.3);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.tf-row:hover,.gs-row:hover{transform:translateY(-2px);border-color:rgba(255,139,110,.3);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.gs-row:hover .gs-desc{color:var(--coral);transition:color .15s}
+
+.cal-day:not(.empty):hover{background:var(--surface);transform:scale(1.02);z-index:1}
+.cal-day{transition:transform .12s ease,background .12s ease}
+
+.post-card{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.post-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+
+.nav-item{transition:color .15s ease,padding-left .15s ease}
+.nav-item:hover{padding-left:18px}
+.nav-item.active{padding-left:18px}
+
+.btn{transition:background .15s,color .15s,border-color .15s,transform .1s}
+.btn:active{transform:scale(.97)}
+
+.tf-check{transition:all .2s ease}
+.tf-check:hover{transform:scale(1.08)}
+.tf-check.done{animation:checkPop .35s ease}
+@keyframes checkPop{0%{transform:scale(.85)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+/* toast */
+.toast{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:linear-gradient(135deg,var(--coral) 0%,var(--coral-2) 100%);color:var(--ink);padding:12px 22px;border-radius:999px;
+  font-family:var(--sans);font-size:12px;letter-spacing:.02em;font-weight:600;
+  opacity:0;transition:all .3s cubic-bezier(.16,1,.3,1);z-index:200;pointer-events:none;
+  box-shadow:0 12px 30px rgba(255,139,110,.45);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.warn{background:var(--gold)}
+.toast.err{background:var(--ember);color:var(--paper)}
+
+/* brand pulse */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.brand-mark em{animation:pulse 3s ease-in-out infinite}
+
+/* head title parallax-like reveal */
+@keyframes titleIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.view.active .head-title{animation:titleIn .5s ease}
+.view.active .stat-cell{animation:rowIn .4s ease backwards}
+.view.active .stat-cell:nth-child(1){animation-delay:.05s}
+.view.active .stat-cell:nth-child(2){animation-delay:.12s}
+.view.active .stat-cell:nth-child(3){animation-delay:.19s}
+.view.active .stat-cell:nth-child(4){animation-delay:.26s}
+
+/* ════════ BOTTOM NAV (mobile) ════════ */
+.bottom-nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:var(--glass-2);backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);
+  border-top:1px solid var(--glass-bd);
+  justify-content:space-around;gap:4px;
+}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;padding:7px 4px;cursor:pointer;
+  font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper-4);
+  border-radius:14px;transition:all .15s ease;text-decoration:none;
+}
+.bn-item .bn-ico{font-size:18px;line-height:1;margin-bottom:1px}
+.bn-item.active{color:var(--ink);background:var(--coral);font-weight:700;box-shadow:0 4px 14px rgba(255,139,110,.4)}
+.bn-item:not(.active):hover{color:var(--paper-2);background:rgba(255,210,180,.04)}
+
+/* ════════ RESPONSIVO ════════ */
+@media (max-width: 900px){
+  aside{display:none !important}
+  .bottom-nav{display:flex}
+  main{padding-bottom:80px}
+  .head{padding:24px 18px 18px;flex-direction:column;align-items:flex-start;gap:14px}
+  .head-right{width:100%;justify-content:flex-start;gap:8px}
+  .head-title{font-size:38px}
+  .scroll{padding:18px 18px 40px}
+  .stat-row{grid-template-columns:1fr 1fr;gap:10px}
+  .stat-cell{padding:18px}
+  .stat-cell .stat-val{font-size:30px}
+  .stat-cell .stat-val.num{font-size:28px}
+  .col-2{grid-template-columns:1fr;gap:24px}
+  .col-rule{display:none}
+  .col-pane{padding:0}
+  .money-grid{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .money-cell{padding:14px}
+  .money-cell .val{font-size:18px}
+  .money-cell .lbl{font-size:8px;letter-spacing:.16em}
+  .chart-block{padding:16px}
+  .tf-row{grid-template-columns:auto 1fr auto;gap:12px;padding:14px}
+  .tf-date{display:none}
+  .gs-row{grid-template-columns:28px 1fr auto auto;gap:12px;padding:12px 14px}
+  .tr-card{grid-template-columns:1fr;gap:14px;padding:18px}
+  .tr-date{padding-top:0;font-size:10px}
+  .tr-grp{font-size:20px}
+  .posts-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .post-col{min-height:140px}
+  .cal-day{aspect-ratio:1;padding:6px 4px}
+  .cal-day .d-num{font-size:12px}
+  .cal-day .md{width:4px;height:4px}
+  .chat-hd,.chat-msgs,.chat-input{padding-left:18px;padding-right:18px}
+  .bubble{max-width:88%}
+  .event{grid-template-columns:64px 1fr auto;gap:12px}
+  .modal{padding:24px;border-radius:24px}
+  .f-grid-2{grid-template-columns:1fr}
+  .day-head{padding:14px 18px;flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media (max-width: 480px){
+  .head-title{font-size:32px}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .money-grid{grid-template-columns:1fr;gap:10px}
+}
+
+/* ════════ AGENDA ════════ */
+.cal-wrap{margin-bottom:32px;
+  background:var(--glass);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+  border:1px solid var(--glass-bd);border-radius:24px;padding:16px;
+  box-shadow:0 8px 28px rgba(0,0,0,.22);
+}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-head{padding:8px 0 4px;text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-3)}
+.cal-day{aspect-ratio:1.2;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:center;transition:all .15s ease;border-radius:12px;border:1px solid transparent}
+.cal-day.empty{cursor:default;opacity:.15}
+.cal-day:not(.empty):hover{background:rgba(255,210,180,.06);border-color:var(--glass-bd)}
+.cal-day .d-num{font-family:var(--mono);font-size:13px;color:var(--paper-2);font-weight:500}
+.cal-day.today{background:rgba(255,139,110,.10);border-color:rgba(255,139,110,.3)}
+.cal-day.today .d-num{color:var(--coral);font-weight:700}
+.cal-day.selected{background:var(--coral);border-color:var(--coral);box-shadow:0 4px 16px rgba(255,139,110,.45)}
+.cal-day.selected .d-num{color:var(--ink);font-weight:700}
+.cal-day .d-dots{display:flex;gap:3px;height:5px}
+.cal-day .md{width:5px;height:5px;border-radius:50%;display:inline-block}
+.md-ev{background:var(--coral)}
+.md-tk{background:var(--gold)}
+.md-ps{background:var(--pink)}
+.md-tr{background:var(--moss)}
+.cal-day.selected .md{background:var(--ink);opacity:.6}
+
+.day-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;padding:18px 22px;
+  background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-bd);border-radius:20px;
+}
+.day-head .day-name{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--paper)}
+.day-head .day-date{font-family:var(--mono);font-size:11px;color:var(--paper-3);letter-spacing:.15em;text-transform:uppercase}
+
+.bucket{margin-bottom:26px;
+  background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-bd);border-radius:20px;padding:18px 22px 6px;
+}
+.bucket header{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-3);padding-bottom:14px;border-bottom:1px solid var(--glass-bd);margin-bottom:6px}
+.bucket header .md{width:8px;height:8px}
+
+.kind-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-right:8px;vertical-align:middle}
+.kind-chip::before{content:'';width:5px;height:5px;border-radius:50%;display:inline-block}
+.kind-ev{background:rgba(255,139,110,.14);color:var(--coral);border:1px solid rgba(255,139,110,.3)}
+.kind-ev::before{background:var(--coral)}
+.kind-tk{background:rgba(232,177,77,.14);color:var(--gold);border:1px solid rgba(232,177,77,.3)}
+.kind-tk::before{background:var(--gold)}
+.kind-ps{background:rgba(244,114,182,.14);color:var(--pink);border:1px solid rgba(244,114,182,.3)}
+.kind-ps::before{background:var(--pink)}
+.kind-tr{background:rgba(159,201,127,.14);color:var(--moss);border:1px solid rgba(159,201,127,.3)}
+.kind-tr::before{background:var(--moss)}
+
+.event{padding:14px 0;border-bottom:1px solid var(--glass-bd);display:grid;grid-template-columns:80px 1fr auto;gap:18px;align-items:flex-start}
+.event:last-child{border-bottom:none}
+.event-time{font-family:var(--mono);font-size:13px;color:var(--coral);font-weight:500;letter-spacing:.04em;padding-top:1px}
+.event-body .ttl{font-size:15px;line-height:1.3;color:var(--paper)}
+.event-body .desc{font-size:12px;color:var(--paper-3);margin-top:4px;line-height:1.5}
+.tf-mini{grid-template-columns:24px 1fr auto;gap:14px}
+.tf-mini.done .ttl{text-decoration:line-through;opacity:.5}
+
+/* ════════ TAREFAS ════════ */
+.tf-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:18px;align-items:center;padding:16px 18px;border-radius:16px;
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--glass-bd);
+}
+.tf-check{width:22px;height:22px;border:1.5px solid var(--paper-4);background:transparent;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s;border-radius:50%}
+.tf-check:hover{border-color:var(--coral);transform:scale(1.08)}
+.tf-check.done{background:var(--coral);border-color:var(--coral)}
+.tf-text{font-size:14px;line-height:1.4;color:var(--paper)}
+.tf-row.done .tf-text{text-decoration:line-through;text-decoration-thickness:1px;color:var(--paper-4);opacity:.55}
+.tf-pri{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:4px 10px;border-radius:999px}
+.tf-pri.urgente{color:var(--ink);background:var(--coral)}
+.tf-pri.normal{color:var(--ink);background:var(--gold)}
+.tf-pri.tranquilo{color:var(--ink);background:var(--moss)}
+.tf-date{font-family:var(--mono);font-size:10px;color:var(--paper-3);letter-spacing:.04em;min-width:60px;text-align:right}
+
+/* ════════ GASTOS ════════ */
+.money-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
+.money-cell{padding:22px 24px;display:flex;flex-direction:column;gap:6px;
+  background:var(--glass);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+  border:1px solid var(--glass-bd);border-radius:22px;
+  box-shadow:0 8px 28px rgba(0,0,0,.22);
+}
+.money-cell .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-3)}
+.money-cell .val{font-family:var(--mono);font-size:26px;font-weight:400;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--paper)}
+.money-cell.out .val{color:var(--ember)}
+.money-cell.in .val{color:var(--moss)}
+.money-cell.bal.pos .val{color:var(--paper)}
+.money-cell.bal.neg .val{color:var(--ember)}
+
+.chart-block{margin-bottom:30px;padding:22px 24px;border-radius:22px;
+  background:var(--glass);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+  border:1px solid var(--glass-bd);
+}
+.chart-block .ch-hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+.chart-block .ch-ttl{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--paper)}
+.bars{display:flex;gap:14px;align-items:flex-end;height:100px;padding:0 4px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:40px}
+.bar-val{font-family:var(--mono);font-size:9px;color:var(--paper-3);letter-spacing:.05em}
+.bar-bg{width:100%;display:flex;align-items:flex-end;height:70px;border-bottom:1px solid var(--glass-bd)}
+.bar-fill{width:100%;background:linear-gradient(180deg,var(--coral) 0%,var(--coral-2) 100%);min-height:3px;transition:height .4s ease;border-radius:6px 6px 0 0}
+.bar-lbl{font-family:var(--mono);font-size:14px;color:var(--paper-3);margin-top:8px}
+
+.gs-row{display:grid;grid-template-columns:32px 1fr auto auto;gap:16px;align-items:center;padding:14px 18px;border-radius:14px;
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--glass-bd);
+}
+.gs-ico{font-size:20px}
+.gs-desc{font-size:14px;color:var(--paper)}
+.gs-meta{font-family:var(--mono);font-size:10px;color:var(--paper-3);letter-spacing:.04em;margin-top:3px}
+.gs-val{font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums;font-weight:600}
+.gs-val.out{color:var(--ember)}
+.gs-val.in{color:var(--moss)}
+
+/* ════════ POSTS ════════ */
+.posts-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.post-col{padding:14px 10px;min-height:280px;display:flex;flex-direction:column;gap:8px;border-radius:18px;
+  background:var(--glass);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid var(--glass-bd);
+}
+.post-col-hd{padding-bottom:10px;border-bottom:1px solid var(--glass-bd);text-align:center;margin-bottom:6px}
+.post-col-hd .dn{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-3)}
+.post-col-hd .dd{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1;margin-top:4px;color:var(--paper)}
+.post-col-hd.today .dd{color:var(--coral)}
+.post-card{padding:9px 11px;border:1px solid;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:transform .15s ease,box-shadow .15s ease;border-radius:12px}
+.post-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.post-card .pp{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.post-card .pc{font-size:11px;line-height:1.4;color:var(--paper-2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical}
+.post-card .ps{font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--paper-3);margin-top:2px}
+
+.pp-instagram{border-color:#3D1028;background:#1A0814}
+.pp-instagram .pp{color:#F472B6}
+.pp-tiktok{border-color:#003D3D;background:#001818}
+.pp-tiktok .pp{color:#5EEAD4}
+.pp-twitter{border-color:#1E3A5F;background:#0A1929}
+.pp-twitter .pp{color:#7CB6F0}
+.pp-linkedin{border-color:#1E3A6F;background:#0A1A33}
+.pp-linkedin .pp{color:#93C5FD}
+
+/* ════════ TREINOS ════════ */
+.streak-banner{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;display:inline-flex;align-items:center;gap:8px}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.18) rotate(3deg)}}
+.fire{display:inline-block;animation:flick 1.4s ease-in-out infinite;font-size:14px}
+
+.tr-card{padding:22px 24px;border-radius:20px;display:grid;grid-template-columns:130px 1fr auto;gap:28px;align-items:flex-start;
+  background:var(--glass);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid var(--glass-bd);
+  box-shadow:0 6px 20px rgba(0,0,0,.18);
+}
+.tr-date{font-family:var(--mono);font-size:11px;color:var(--paper-3);letter-spacing:.15em;text-transform:uppercase;padding-top:6px;line-height:1.5}
+.tr-body .grps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tr-grp{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.1;color:var(--paper);letter-spacing:-.01em}
+.tr-grp::after{content:' ·';color:var(--coral);font-style:normal;margin:0 4px}
+.tr-grp:last-child::after{content:''}
+.tr-notes{font-size:13px;line-height:1.55;color:var(--paper-2);margin-top:8px;padding-top:10px;border-top:1px solid var(--glass-bd)}
+
+/* ════════ CHAT ════════ */
+.chat-hd{padding:24px 44px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--glass-bd);flex-shrink:0}
+.chat-mark{width:44px;height:44px;background:linear-gradient(135deg,var(--coral) 0%,var(--coral-2) 100%);display:flex;align-items:center;justify-content:center;color:var(--ink);font-family:var(--serif);font-style:italic;font-size:22px;font-weight:600;border-radius:50%;box-shadow:0 6px 20px rgba(255,139,110,.5)}
+.chat-hd .ttl{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1;color:var(--paper)}
+.chat-hd .sub{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--paper-3);margin-top:4px}
+
+.chat-msgs{flex:1;overflow-y:auto;padding:32px 44px;display:flex;flex-direction:column;gap:20px}
+.msg-row{display:flex;animation:fadeIn .3s ease}
+.bubble{max-width:75%;padding:14px 18px;font-size:13px;line-height:1.6;white-space:pre-wrap;position:relative;border-radius:20px}
+.bubble-user{background:linear-gradient(135deg,var(--coral) 0%,var(--coral-2) 100%);color:var(--ink);margin-left:auto;border-radius:20px 20px 4px 20px;box-shadow:0 4px 16px rgba(255,139,110,.3);font-weight:500}
+.bubble-user::before{content:'VOCÊ';position:absolute;top:-14px;right:6px;font-family:var(--mono);font-size:8px;letter-spacing:.22em;color:var(--paper-4);font-weight:500}
+.bubble-bot{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-bd);color:var(--paper);border-radius:20px 20px 20px 4px;font-family:var(--sans)}
+.bubble-bot::before{content:'ASSISTANT';position:absolute;top:-14px;left:6px;font-family:var(--mono);font-size:8px;letter-spacing:.22em;color:var(--paper-4);font-weight:500}
+
+.chat-input{padding:18px 32px;border-top:1px solid var(--glass-bd);display:flex;gap:10px;align-items:center;flex-shrink:0;
+  background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+}
+.chat-input input{font-family:var(--sans);font-size:14px;background:var(--ink-2);border:1px solid var(--glass-bd);border-radius:999px;padding:12px 18px;color:var(--paper)}
+.chat-input input:focus{border-color:var(--coral)}
+.chat-input input::placeholder{color:var(--paper-4);font-style:italic}
+
+/* ════════ MODAL ════════ */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(11,8,7,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:100;align-items:center;justify-content:center;animation:fadeIn .2s ease}
+.modal-bg.open{display:flex}
+.modal{background:var(--glass-2);backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);border:1px solid var(--glass-bd);padding:32px;width:100%;max-width:480px;margin:20px;position:relative;border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:slideUp .3s cubic-bezier(.16,1,.3,1)}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+.modal-hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--glass-bd)}
+.modal-ttl{font-family:var(--serif);font-style:italic;font-size:26px;letter-spacing:-.01em;color:var(--paper)}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--paper-3);font-size:18px;line-height:1;font-family:var(--mono);padding:6px 8px;border-radius:50%;transition:all .15s}
+.modal-close:hover{color:var(--paper);background:rgba(255,139,110,.15)}
+.f-grid{display:grid;gap:16px}
+.f-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:10px;padding-top:18px;border-top:1px solid var(--glass-bd)}
+
+/* group selector */
+.grp-pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+/* (grp-btn definida acima na seção de buttons) */
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════════ SIDEBAR ════════════════════ -->
+<aside>
+  <div class="brand">
+    <div class="brand-mark">Late<br>Night <em>Studio</em></div>
+    <div class="brand-sub">A Personal Atlas</div>
+  </div>
+
+  <nav class="nav-list">
+    <div class="nav-item active" data-v="dashboard"><span class="nav-num">01</span><span class="nav-name">Visão Geral</span></div>
+    <div class="nav-item" data-v="agenda"><span class="nav-num">02</span><span class="nav-name">Agenda</span></div>
+    <div class="nav-item" data-v="tarefas"><span class="nav-num">03</span><span class="nav-name">Tarefas</span></div>
+    <div class="nav-item" data-v="gastos"><span class="nav-num">04</span><span class="nav-name">Gastos</span></div>
+    <div class="nav-item" data-v="posts"><span class="nav-num">05</span><span class="nav-name">Posts</span></div>
+    <div class="nav-item" data-v="treinos"><span class="nav-num">06</span><span class="nav-name">Treinos</span></div>
+    <div class="nav-item" data-v="chat"><span class="nav-num">07</span><span class="nav-name">Assistente</span></div>
+  </nav>
+
+  <div class="foot">
+    <div class="stamp" id="sb-date">—</div>
+    <div id="sb-time">—</div>
+    <button onclick="openModal('settings')" style="margin-top:14px;background:transparent;border:1px solid var(--glass-bd);color:var(--paper-3);padding:8px 14px;border-radius:999px;cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;width:100%;transition:all .15s">⚙ Configurações</button>
+  </div>
+</aside>
+
+<!-- ════════════════════ MAIN ════════════════════ -->
+<main>
+
+<!-- ═══ DASHBOARD ═══ -->
+<section class="view active" id="v-dashboard">
+  <header class="head">
+    <div class="head-left">
+      <div class="head-meta"><span class="dot"></span><span class="eyebrow">Edição do dia · <span id="dash-stamp">—</span></span></div>
+      <h1 class="head-title" id="dash-greet">—</h1>
+    </div>
+    <div class="head-right">
+      <span class="lbl" id="dash-clock">—</span>
+    </div>
+  </header>
+
+  <div class="scroll">
+    <div id="dash-insights" style="margin-bottom:22px"></div>
+    <div class="stat-row" id="dash-stats"></div>
+
+    <div class="col-2">
+      <div class="col-pane">
+        <div class="col-hd">
+          <span class="ttl"><em>Urgente.</em></span>
+          <span class="eyebrow" id="dash-urg-ct">—</span>
+        </div>
+        <div id="dash-urgent"></div>
+      </div>
+      <div class="col-rule"></div>
+      <div class="col-pane">
+        <div class="col-hd">
+          <span class="ttl">Pode <em>esperar.</em></span>
+          <span class="eyebrow" id="dash-wait-ct">—</span>
+        </div>
+        <div id="dash-wait"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AGENDA ═══ -->
+<section class="view" id="v-agenda">
+  <header class="head">
+    <div class="head-left">
+      <div class="head-meta"><span class="dot"></span><span class="eyebrow">Calendário</span></div>
+      <h1 class="head-title" id="ag-title">—</h1>
+    </div>
+    <div class="head-right">
+      <button class="icobtn" onclick="Agenda.prev()">‹</button>
+      <button class="icobtn" onclick="Agenda.next()">›</button>
+      <button class="btn btn-v" onclick="openModal('agenda')">+ Evento</button>
+    </div>
+  </header>
+  <div class="scroll">
+    <div class="cal-wrap">
+      <div class="cal-grid">
+        <div class="cal-head">Dom</div><div class="cal-head">Seg</div><div class="cal-head">Ter</div><div class="cal-head">Qua</div><div class="cal-head">Qui</div><div class="cal-head">Sex</div><div class="cal-head">Sáb</div>
+        <div id="ag-grid-cells" style="display:contents"></div>
+      </div>
+    </div>
+
+    <div class="day-head">
+      <span class="day-name" id="ag-day-name">—</span>
+      <span class="day-date" id="ag-day-date">—</span>
+    </div>
+    <div id="ag-events"></div>
+  </div>
+</section>
+
+<!-- ═══ TAREFAS ═══ -->
+<section class="view" id="v-tarefas">
+  <header class="head">
+    <div class="head-left">
+      <div class="head-meta"><span class="dot"></span><span class="eyebrow">Lista de afazeres</span></div>
+      <h1 class="head-title">Tarefas <em>de hoje.</em></h1>
+    </div>
+    <div class="head-right">
+      <button class="btn btn-tab on" data-f="hoje" onclick="Tarefas.filter('hoje')">Hoje</button>
+      <button class="btn btn-tab" data-f="semana" onclick="Tarefas.filter('semana')">Semana</button>
+      <button class="btn btn-tab" data-f="todas" onclick="Tarefas.filter('todas')">Todas</button>
+      <button class="btn btn-v" onclick="openModal('tarefa')">+ Tarefa</button>
+    </div>
+  </header>
+  <div class="scroll" id="tf-list"></div>
+</section>
+
+<!-- ═══ GASTOS ═══ -->
+<section class="view" id="v-gastos">
+  <header class="head">
+    <div class="head-left">
+      <div class="head-meta"><span class="dot"></span><span class="eyebrow">Balanço · <span id="gs-month">—</span></span></div>
+      <h1 class="head-title"><em>Gastos.</em></h1>
+    </div>
+    <div class="head-right">
+      <button class="btn btn-v" onclick="openModal('gasto')">+ Lançamento</button>
+    </div>
+  </header>
+  <div class="scroll">
+    <div class="money-grid" id="gs-summary"></div>
+    <div class="chart-block">
+      <div class="ch-hd">
+        <span class="ch-ttl">Por categoria</span>
+        <span class="eyebrow">DESPESAS</span>
+      </div>
+      <div class="bars" id="gs-chart"></div>
+    </div>
+    <div id="gs-list"></div>
+  </div>
+</section>
+
+<!-- ═══ POSTS ═══ -->
+<section class="view" id="v-posts">
+  <header class="head">
+    <div class="head-left">
+      <div class="head-meta"><span class="dot"></span><span class="eyebrow">Calendário editorial</span></div>
+      <h1 class="head-title"><em>Posts.</em></h1>
+    </div>
+    <div class="head-right">
+      <button class="icobtn" onclick="Posts.prev()">‹</button>
+      <span class="lbl" id="ps-title">—</span>
+      <button class="icobtn" onclick="Posts.next()">›</button>
+      <button class="btn btn-ghost" onclick="openModal('gerarposts')" title="Sugerir com IA">✨ Sugerir IA</button>
+      <button class="btn btn-v" onclick="openModal('post')">+ Post</button>
+    </div>
+  </header>
+  <div class="scroll" id="ps-grid"></div>
+</section>
+
+<!-- ═══ TREINOS ═══ -->
+<section class="view" id="v-treinos">
+  <header class="head">
+    <div class="head-left">
+      <div class="head-meta"><span class="dot"></span><span class="eyebrow">Bitácula da academia</span></div>
+      <h1 class="head-title">Treinos.<span id="tr-streak-inline"></span></h1>
+    </div>
+    <div class="head-right">
+      <span class="streak-banner" id="tr-streak">—</span>
+      <button class="btn btn-v" onclick="openModal('treino')">+ Treino</button>
+    </div>
+  </header>
+  <div class="scroll" id="tr-list"></div>
+</section>
+
+<!-- ═══ CHAT ═══ -->
+<section class="view" id="v-chat">
+  <div class="chat-hd">
+    <div class="chat-mark">A</div>
+    <div>
+      <div class="ttl">Assistente.</div>
+      <div class="sub">Linguagem natural · sem formulários</div>
+    </div>
+  </div>
+  <div class="chat-msgs" id="ch-msgs"></div>
+  <div class="chat-input">
+    <input id="ch-in" type="text" placeholder='"reunião amanhã 14h" · "gastei 40 no ifood" · "treino hoje peito"' onkeydown="if(event.key==='Enter')Chat.send()">
+    <button class="btn btn-v" onclick="Chat.send()">Enviar →</button>
+  </div>
+</section>
+
+</main>
+
+<!-- ════════════════════ BOTTOM NAV (mobile) ════════════════════ -->
+<nav class="bottom-nav">
+  <a class="bn-item active" data-v="dashboard"><span class="bn-ico">⊞</span>Hoje</a>
+  <a class="bn-item" data-v="agenda"><span class="bn-ico">📅</span>Agenda</a>
+  <a class="bn-item" data-v="tarefas"><span class="bn-ico">✓</span>Tarefas</a>
+  <a class="bn-item" data-v="gastos"><span class="bn-ico">💰</span>Gastos</a>
+  <a class="bn-item" data-v="posts"><span class="bn-ico">📣</span>Posts</a>
+  <a class="bn-item" data-v="treinos"><span class="bn-ico">💪</span>Treinos</a>
+  <a class="bn-item" data-v="chat"><span class="bn-ico">✦</span>Chat</a>
+  <a class="bn-item" onclick="openModal('settings')" style="cursor:pointer"><span class="bn-ico">⚙</span>Ajustes</a>
+</nav>
+
+<!-- ════════════════════ MODAL ════════════════════ -->
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-hd">
+      <span class="modal-ttl" id="modal-ttl">—</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ─── CONSTANTS ──────────────────────────────────────
+const MO=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const MO_S=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const WDF=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const CATS={alimentacao:{i:'🍔',l:'Alimentação'},transporte:{i:'🚗',l:'Transporte'},casa:{i:'🏠',l:'Casa'},saude:{i:'💊',l:'Saúde'},lazer:{i:'🎮',l:'Lazer'},outros:{i:'📦',l:'Outros'}};
+const PLATS={instagram:{cls:'pp-instagram',l:'Instagram'},tiktok:{cls:'pp-tiktok',l:'TikTok'},twitter:{cls:'pp-twitter',l:'Twitter / X'},linkedin:{cls:'pp-linkedin',l:'LinkedIn'}};
+
+// ─── UTILS ──────────────────────────────────────────
+const $=id=>document.getElementById(id);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=(msg,kind='ok')=>{
+  let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el);}
+  el.className='toast '+kind+' show';el.textContent=msg;
+  clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2400);
+};
+const p2=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const today=()=>ymd(new Date());
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return`${d}.${m}.${y.slice(2)}`;};
+const fmtDFull=s=>{if(!s)return'';const[y,m,d]=s.split('-');return`${parseInt(d)} ${MO_S[parseInt(m)-1]}`;};
+const fmtR=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n||0);
+
+function parseDate(txt){
+  const t=txt.toLowerCase(),now=new Date();
+  if(t.includes('hoje'))return today();
+  if(t.includes('amanhã')||t.includes('amanha')){const d=new Date(now);d.setDate(d.getDate()+1);return ymd(d);}
+  const wmap={segunda:1,terca:2,'terça':2,quarta:3,quinta:4,sexta:5,'sábado':6,sabado:6,domingo:0};
+  for(const[k,v]of Object.entries(wmap)){if(t.includes(k)){const d=new Date(now);const diff=(v-d.getDay()+7)%7||7;d.setDate(d.getDate()+diff);return ymd(d);}}
+  const m=t.match(/dia\s+(\d{1,2})/);
+  if(m){const d=new Date(now.getFullYear(),now.getMonth(),+m[1]);return ymd(d);}
+  return today();
+}
+function parseTime(txt){
+  const m=txt.match(/(\d{1,2})(?::(\d{2}))?h/i)||txt.match(/(\d{1,2}):(\d{2})/);
+  return m?`${p2(m[1])}:${m[2]||'00'}`:'';
+}
+function parseVal(txt){
+  const m=txt.match(/r?\$?\s*(\d+(?:[.,]\d{1,2})?)/i);
+  return m?parseFloat(m[1].replace(',','.')):0;
+}
+
+// ─── DB ─────────────────────────────────────────────
+const DB={
+  load:k=>JSON.parse(localStorage.getItem(k)||'[]'),
+  save:(k,v)=>localStorage.setItem(k,JSON.stringify(v)),
+};
+
+// ─── CLAUDE (proxy via CF Worker) ──────────────────
+const Claude={
+  cfg(){try{return JSON.parse(localStorage.getItem('app_claude')||'{}')}catch{return{}}},
+  set(o){const c=this.cfg();localStorage.setItem('app_claude',JSON.stringify({...c,...o}))},
+  clear(){localStorage.removeItem('app_claude')},
+  enabled(){const c=this.cfg();return !!(c.url&&c.secret)},
+  async ping(){
+    const c=this.cfg();
+    if(!c.url)throw new Error('URL do Worker faltando');
+    const u=c.url.replace(/\/$/,'')+'/';
+    const r=await fetch(u,{method:'GET'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(!d.ok)throw new Error('worker não respondeu ok');
+    return true;
+  },
+  async call(prompt,system=''){
+    const c=this.cfg();
+    if(!this.enabled())throw new Error('Configure ⚙️ Settings primeiro');
+    const ctrl=new AbortController();
+    const t=setTimeout(()=>ctrl.abort(),30000);
+    try{
+      const r=await fetch(c.url.replace(/\/$/,'')+'/claude',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','X-API-Key':c.secret},
+        body:JSON.stringify({prompt:String(prompt).slice(0,4000),system:String(system).slice(0,4000)}),
+        signal:ctrl.signal,
+      });
+      clearTimeout(t);
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(d.error||('HTTP '+r.status));
+      return d.text||'';
+    }catch(e){
+      clearTimeout(t);
+      if(e.name==='AbortError')throw new Error('Timeout — Claude demorou demais');
+      throw e;
+    }
+  }
+};
+
+// ─── CLOCK ──────────────────────────────────────────
+function updateClocks(){
+  const d=new Date();
+  const stamp=`${WDF[d.getDay()]}, ${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}`;
+  const clock=`${p2(d.getHours())}:${p2(d.getMinutes())}`;
+  $('sb-date').textContent=stamp;
+  $('sb-time').textContent=clock;
+  if($('dash-stamp'))$('dash-stamp').textContent=`${WD[d.getDay()].toUpperCase()} · ${p2(d.getDate())}.${p2(d.getMonth()+1)}.${d.getFullYear()}`;
+  if($('dash-clock'))$('dash-clock').textContent=clock;
+  if($('gs-month'))$('gs-month').textContent=`${MO[d.getMonth()].toUpperCase()} ${d.getFullYear()}`;
+}
+
+// ─── NAV ────────────────────────────────────────────
+const Nav={
+  cur:'dashboard',
+  init(){
+    const d=new Date(),h=d.getHours();
+    const greet=h<5?'Madrugada':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+    $('dash-greet').innerHTML=`${greet}<em>.</em>`;
+    document.querySelectorAll('[data-v]').forEach(el=>el.addEventListener('click',()=>this.go(el.dataset.v)));
+    updateClocks();
+    setInterval(updateClocks,30000);
+    this.go('dashboard');
+  },
+  go(v){
+    this.cur=v;
+    document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+    document.querySelectorAll('[data-v]').forEach(el=>el.classList.remove('active'));
+    $(`v-${v}`).classList.add('active');
+    document.querySelectorAll(`[data-v="${v}"]`).forEach(el=>el.classList.add('active'));
+    ({dashboard:Dashboard.render,agenda:Agenda.render,tarefas:()=>Tarefas.render(),gastos:Gastos.render,posts:Posts.render,treinos:Treinos.render,chat:()=>Chat.scrollBot()})[v]?.call({});
+  }
+};
+
+// ─── DASHBOARD ──────────────────────────────────────
+const Dashboard={
+  render(){
+    const tasks=DB.load('app_tasks'),gastos=DB.load('app_gastos'),agenda=DB.load('app_agenda'),treinos=DB.load('app_treinos');
+    const t=today(),mes=t.slice(0,7);
+    const urg=tasks.filter(x=>!x.done&&x.pri==='urgente');
+    const pend=tasks.filter(x=>!x.done);
+    const spent=gastos.filter(x=>x.date?.slice(0,7)===mes&&x.type==='expense').reduce((s,x)=>s+x.value,0);
+    const nextEv=agenda.filter(x=>x.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+    const lastTr=treinos.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
+
+    $('dash-stats').innerHTML=`
+      <div class="stat-cell">
+        <span class="stat-idx">01</span>
+        <span class="stat-lbl">Urgentes</span>
+        <span class="stat-val num ${urg.length?'urgent':''}">${p2(urg.length)}</span>
+        <span class="stat-foot">${pend.length} pendentes · ${tasks.filter(x=>x.done).length} feitas</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-idx">02</span>
+        <span class="stat-lbl">Próximo</span>
+        <span class="stat-val" style="font-size:${nextEv&&nextEv.title.length>14?'22px':'26px'};font-style:italic">${nextEv?esc(nextEv.title.slice(0,28)):'—'}</span>
+        <span class="stat-foot">${nextEv?`${fmtDFull(nextEv.date).toUpperCase()} · ${nextEv.time||'sem hora'}`:'sem eventos'}</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-idx">03</span>
+        <span class="stat-lbl">Mês corrente</span>
+        <span class="stat-val num gold">${fmtR(spent).replace('R$','R$ ')}</span>
+        <span class="stat-foot">${gastos.filter(x=>x.date?.slice(0,7)===mes).length} lançamentos</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-idx">04</span>
+        <span class="stat-lbl">Último treino</span>
+        <span class="stat-val italic" style="font-size:24px">${lastTr?esc(lastTr.groups?.join(', ')||'Sem grupos'):'—'}</span>
+        <span class="stat-foot">${lastTr?fmtDFull(lastTr.date).toUpperCase():'nunca registrado'}</span>
+      </div>`;
+
+    const urg5=tasks.filter(x=>!x.done&&x.pri==='urgente').slice(0,6);
+    const wait5=tasks.filter(x=>!x.done&&x.pri!=='urgente').slice(0,6);
+    $('dash-urg-ct').textContent=`${p2(urg5.length)} ITEM${urg5.length!==1?'S':''}`;
+    $('dash-wait-ct').textContent=`${p2(wait5.length)} ITEM${wait5.length!==1?'S':''}`;
+    $('dash-urgent').innerHTML=urg5.length?urg5.map((x,i)=>`
+      <div class="item" style="animation-delay:${i*40}ms" onclick="Nav.go('tarefas')">
+        <div class="item-mark">${p2(i+1)}</div>
+        <div class="item-body">
+          <div class="item-ttl">${esc(x.title)}</div>
+          ${x.due?`<div class="item-sub">${fmtDFull(x.due).toUpperCase()}</div>`:''}
+        </div>
+      </div>`).join(''):`<div class="empty-state">Nada urgente. Respira fundo.</div>`;
+    $('dash-wait').innerHTML=wait5.length?wait5.map((x,i)=>`
+      <div class="item" style="animation-delay:${i*40}ms" onclick="Nav.go('tarefas')">
+        <div class="item-mark">${p2(i+1)}</div>
+        <div class="item-body">
+          <div class="item-ttl">${esc(x.title)}</div>
+          ${x.due?`<div class="item-sub">${fmtDFull(x.due).toUpperCase()}</div>`:''}
+        </div>
+      </div>`).join(''):`<div class="empty-state">Tudo em dia.</div>`;
+
+    this.renderInsights();
+  },
+  renderInsights(){
+    const el=$('dash-insights');if(!el)return;
+    const cached=JSON.parse(localStorage.getItem('app_insights')||'null');
+    const fresh=cached&&cached.date===today();
+    const enabled=Claude.enabled();
+    const body=fresh?`<p style="font-size:14px;line-height:1.6;color:var(--paper);white-space:pre-wrap">${esc(cached.text)}</p>`:`<p style="font-size:13px;color:var(--paper-3);line-height:1.5">${enabled?'Toque em gerar pra IA ler seus dados e devolver o foco do dia.':'Configure a IA em ⚙ Configurações pra ter resumo automático.'}</p>`;
+    el.innerHTML=`<div style="background:var(--glass);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--glass-bd);border-radius:22px;padding:20px 22px;box-shadow:0 8px 28px rgba(0,0,0,.22)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:14px;color:var(--coral)">✦</span><span class="lbl" style="color:var(--coral)">Resumo IA${fresh?' · hoje':''}</span></div>
+        <button class="btn btn-ghost" style="padding:5px 12px;font-size:11px" onclick="Dashboard.generateInsights()" ${enabled?'':'disabled style="opacity:.4"'}>${fresh?'Regenerar':'Gerar'}</button>
+      </div>
+      ${body}
+    </div>`;
+  },
+  async generateInsights(){
+    if(!Claude.enabled()){toast('Configure a IA em ⚙');return openModal('settings');}
+    const el=$('dash-insights');
+    el.querySelector('button').textContent='Pensando…';
+    el.querySelector('button').disabled=true;
+    try{
+      const t=today();
+      const tasks=DB.load('app_tasks').filter(x=>!x.done&&(!x.due||x.due<=t)).slice(0,15).map(x=>({titulo:x.title,prioridade:x.pri,prazo:x.due}));
+      const agenda=DB.load('app_agenda').filter(e=>e.date>=t).slice(0,5).map(e=>({titulo:e.title,data:e.date,hora:e.time}));
+      const gastos=DB.load('app_gastos').filter(x=>x.date?.slice(0,7)===t.slice(0,7)&&x.type==='expense').reduce((s,x)=>s+x.value,0);
+      const treinos=DB.load('app_treinos').slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(x=>({data:x.date,grupos:x.groups}));
+      const posts=DB.load('app_posts').filter(p=>p.date===t).length;
+      const dados={hoje:t,tarefas_pendentes:tasks,proximos_eventos:agenda,gastos_mes_total_brl:gastos.toFixed(2),treinos_recentes:treinos,posts_hoje:posts};
+      const sys='Você é um copiloto pessoal de produtividade do dono deste app. Em ATÉ 110 palavras, em português brasileiro, leia os dados do dia e devolva: (1) uma frase de abertura quente e específica; (2) 2-3 prioridades concretas pra hoje; (3) UMA observação útil sobre gastos OU treino. Tom direto, sem clichês, sem markdown, sem listas com bullets — texto corrido em parágrafos curtos.';
+      const usr='Dados de hoje em JSON:\n'+JSON.stringify(dados,null,1);
+      const text=await Claude.call(usr,sys);
+      localStorage.setItem('app_insights',JSON.stringify({date:t,text,ts:Date.now()}));
+      this.renderInsights();
+      toast('✓ Resumo gerado');
+    }catch(e){
+      toast('Erro: '+e.message);
+      this.renderInsights();
+    }
+  }
+};
+
+// ─── AGENDA ─────────────────────────────────────────
+const Agenda={
+  y:new Date().getFullYear(),m:new Date().getMonth(),sel:today(),
+  render(){this.renderCal();this.renderEvs();},
+  prev(){this.m--;if(this.m<0){this.m=11;this.y--;}this.render();},
+  next(){this.m++;if(this.m>11){this.m=0;this.y++;}this.render();},
+  _itemsOn(ds){
+    return {
+      events:DB.load('app_agenda').filter(e=>e.date===ds).sort((a,b)=>(a.time||'').localeCompare(b.time||'')),
+      tasks:DB.load('app_tasks').filter(t=>t.due===ds),
+      posts:DB.load('app_posts').filter(p=>p.date===ds),
+      treinos:DB.load('app_treinos').filter(t=>t.date===ds),
+    };
+  },
+  renderCal(){
+    $('ag-title').innerHTML=`<em>${MO[this.m]}</em> ${this.y}`;
+    const first=new Date(this.y,this.m,1).getDay();
+    const days=new Date(this.y,this.m+1,0).getDate();
+    const t=today();
+    let h='';
+    for(let i=0;i<first;i++)h+=`<div class="cal-day empty"></div>`;
+    for(let d=1;d<=days;d++){
+      const ds=`${this.y}-${p2(this.m+1)}-${p2(d)}`;
+      const it=this._itemsOn(ds);
+      const dots=[];
+      if(it.events.length)dots.push('<span class="md md-ev"></span>');
+      if(it.tasks.some(x=>!x.done))dots.push('<span class="md md-tk"></span>');
+      if(it.posts.length)dots.push('<span class="md md-ps"></span>');
+      if(it.treinos.length)dots.push('<span class="md md-tr"></span>');
+      h+=`<div class="cal-day${ds===t?' today':''}${ds===this.sel?' selected':''}" onclick="Agenda.pick('${ds}')">
+        <span class="d-num">${p2(d)}</span>
+        <span class="d-dots">${dots.join('')}</span>
+      </div>`;
+    }
+    $('ag-grid-cells').innerHTML=h;
+  },
+  pick(ds){this.sel=ds;this.renderCal();this.renderEvs();},
+  renderEvs(){
+    const d=new Date(this.sel+'T12:00:00');
+    $('ag-day-name').innerHTML=`<em>${WDF[d.getDay()]}.</em>`;
+    $('ag-day-date').textContent=fmtDFull(this.sel).toUpperCase()+' · '+this.sel.slice(0,4);
+    const it=this._itemsOn(this.sel);
+    const priLbl={urgente:'Urgente',normal:'Normal',tranquilo:'Tranquilo'};
+    const stLbl={ideia:'Ideia',pronto:'Pronto',publicado:'Publicado'};
+    let h='';
+    if(it.events.length){
+      h+=`<section class="bucket">
+        <header><span class="md md-ev"></span>EVENTOS · ${p2(it.events.length)}</header>
+        ${it.events.map((e,i)=>`
+          <div class="event" style="animation-delay:${i*40}ms">
+            <div class="event-time">${esc(e.time||'—')}</div>
+            <div class="event-body">
+              <div class="ttl"><span class="kind-chip kind-ev">Evento</span>${esc(e.title)}</div>
+              ${e.desc?`<div class="desc">${esc(e.desc)}</div>`:''}
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="donebtn" onclick="Agenda.done('${e.id}')">✓ feito</button>
+              <button class="delbtn" onclick="Agenda.del('${e.id}')">✕</button>
+            </div>
+          </div>`).join('')}
+      </section>`;
+    }
+    if(it.tasks.length){
+      h+=`<section class="bucket">
+        <header><span class="md md-tk"></span>TAREFAS · ${p2(it.tasks.length)}</header>
+        ${it.tasks.map((x,i)=>`
+          <div class="event tf-mini${x.done?' done':''}" style="animation-delay:${i*40}ms">
+            <button class="tf-check${x.done?' done':''}" onclick="Tarefas.toggle('${x.id}')" style="margin-top:1px">${x.done?'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0B0807" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>':''}</button>
+            <div class="event-body">
+              <div class="ttl"><span class="kind-chip kind-tk">Tarefa</span>${esc(x.title)}</div>
+              <div class="desc"><span class="tf-pri ${x.pri||'normal'}">${priLbl[x.pri]||'Normal'}</span></div>
+            </div>
+            <button class="delbtn" onclick="Tarefas.del('${x.id}')">✕</button>
+          </div>`).join('')}
+      </section>`;
+    }
+    if(it.posts.length){
+      h+=`<section class="bucket">
+        <header><span class="md md-ps"></span>POSTS · ${p2(it.posts.length)}</header>
+        ${it.posts.map((p,i)=>`
+          <div class="event" style="animation-delay:${i*40}ms;cursor:pointer" onclick="Posts.cycle('${p.id}')">
+            <div class="event-time" style="color:var(--pink)">${PLATS[p.plat]?.l||esc(p.plat)}</div>
+            <div class="event-body">
+              <div class="ttl"><span class="kind-chip kind-ps">Post</span>${esc(p.caption)}</div>
+              <div class="desc">— ${stLbl[p.status]||esc(p.status)}</div>
+            </div>
+            <button class="delbtn" onclick="event.stopPropagation();Posts.del('${p.id}')">✕</button>
+          </div>`).join('')}
+      </section>`;
+    }
+    if(it.treinos.length){
+      h+=`<section class="bucket">
+        <header><span class="md md-tr"></span>TREINOS · ${p2(it.treinos.length)}</header>
+        ${it.treinos.map((t,i)=>`
+          <div class="event" style="animation-delay:${i*40}ms">
+            <div class="event-time" style="color:var(--moss)">💪</div>
+            <div class="event-body">
+              <div class="ttl"><span class="kind-chip kind-tr">Treino</span>${(t.groups||[]).length?(t.groups||[]).map(g=>esc(g)).join(' · '):'Sem grupos'}</div>
+              ${t.notes?`<div class="desc">${esc(t.notes).slice(0,140)}${t.notes.length>140?'…':''}</div>`:''}
+            </div>
+            <button class="delbtn" onclick="Treinos.del('${t.id}')">✕</button>
+          </div>`).join('')}
+      </section>`;
+    }
+    $('ag-events').innerHTML=h||`<div class="empty-state">Nada neste dia.</div>`;
+  },
+  add(data){const a=DB.load('app_agenda');a.push({id:uid(),...data});DB.save('app_agenda',a);this.render();Dashboard.render();},
+  del(id){DB.save('app_agenda',DB.load('app_agenda').filter(e=>e.id!==id));this.renderEvs();Dashboard.render();toast('Evento removido');},
+  done(id){const ev=DB.load('app_agenda').find(e=>e.id===id);if(!ev)return;DB.save('app_agenda',DB.load('app_agenda').filter(e=>e.id!==id));this.renderEvs();Dashboard.render();toast('✓ Marcado como feito: '+ev.title);}
+};
+
+// ─── TAREFAS ────────────────────────────────────────
+const Tarefas={
+  cur:'hoje',
+  filter(f){
+    this.cur=f;
+    document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+    this.render();
+  },
+  render(){
+    const all=DB.load('app_tasks');
+    const t=today();
+    const wk=(()=>{const d=new Date();d.setDate(d.getDate()+7);return d.toISOString().slice(0,10);})();
+    let items=[...all];
+    if(this.cur==='hoje')items=items.filter(x=>!x.due||x.due<=t);
+    if(this.cur==='semana')items=items.filter(x=>!x.due||x.due<=wk);
+    const po={urgente:0,normal:1,tranquilo:2};
+    items.sort((a,b)=>a.done!==b.done?a.done?1:-1:(po[a.pri]??1)-(po[b.pri]??1));
+    const lbls={urgente:'Urgente',normal:'Normal',tranquilo:'Tranquilo'};
+    $('tf-list').innerHTML=items.length?items.map((item,i)=>`
+      <div class="tf-row${item.done?' done':''}" style="animation-delay:${i*30}ms">
+        <button class="tf-check${item.done?' done':''}" onclick="Tarefas.toggle('${item.id}')">
+          ${item.done?'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0B0807" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>':''}
+        </button>
+        <div class="tf-text">${esc(item.title)}</div>
+        <span class="tf-pri ${item.pri||'normal'}">${lbls[item.pri]||'Normal'}</span>
+        <div style="display:flex;align-items:center;gap:14px">
+          <span class="tf-date">${item.due?fmtD(item.due):'—'}</span>
+          <button class="delbtn" onclick="Tarefas.del('${item.id}')">✕</button>
+        </div>
+      </div>`).join(''):`<div class="empty-state" style="text-align:center;padding:80px 0">Nenhuma tarefa por aqui.<br><span style="font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.2em;color:var(--paper-5);text-transform:uppercase;display:inline-block;margin-top:8px">USE O ASSISTENTE OU O BOTÃO +</span></div>`;
+  },
+  add(data){const a=DB.load('app_tasks');a.push({id:uid(),done:false,...data});DB.save('app_tasks',a);this.render();Dashboard.render();Agenda.render();},
+  toggle(id){const a=DB.load('app_tasks');const t=a.find(x=>x.id===id);if(t){t.done=!t.done;if(t.done)toast('✓ Concluído: '+t.title);}DB.save('app_tasks',a);this.render();Dashboard.render();Agenda.render();},
+  del(id){DB.save('app_tasks',DB.load('app_tasks').filter(x=>x.id!==id));this.render();Dashboard.render();Agenda.render();toast('Tarefa removida');}
+};
+
+// ─── GASTOS ─────────────────────────────────────────
+const Gastos={
+  render(){
+    const all=DB.load('app_gastos'),t=today(),mes=t.slice(0,7);
+    const m=all.filter(x=>x.date?.slice(0,7)===mes);
+    const saida=m.filter(x=>x.type==='expense').reduce((s,x)=>s+x.value,0);
+    const entrada=m.filter(x=>x.type==='income').reduce((s,x)=>s+x.value,0);
+    const saldo=entrada-saida;
+    $('gs-summary').innerHTML=`
+      <div class="money-cell out"><span class="lbl">Saídas</span><span class="val">−${fmtR(saida).replace('R$','R$ ')}</span></div>
+      <div class="money-cell in"><span class="lbl">Entradas</span><span class="val">+${fmtR(entrada).replace('R$','R$ ')}</span></div>
+      <div class="money-cell bal ${saldo>=0?'pos':'neg'}"><span class="lbl">Saldo</span><span class="val">${saldo>=0?'':'−'}${fmtR(Math.abs(saldo)).replace('R$','R$ ')}</span></div>`;
+    const byCat={};
+    m.filter(x=>x.type==='expense').forEach(x=>{byCat[x.cat]=(byCat[x.cat]||0)+x.value;});
+    const maxV=Math.max(...Object.values(byCat),1);
+    $('gs-chart').innerHTML=Object.keys(byCat).length?Object.entries(byCat).map(([c,v])=>`
+      <div class="bar-col">
+        <span class="bar-val">${fmtR(v)}</span>
+        <div class="bar-bg"><div class="bar-fill" style="height:${Math.max(2,Math.round(v/maxV*68))}px"></div></div>
+        <span class="bar-lbl">${CATS[c]?.i||'📦'}</span>
+      </div>`).join(''):`<div class="empty-state">Sem gastos neste mês.</div>`;
+    const sorted=[...all].sort((a,b)=>b.date?.localeCompare(a.date));
+    $('gs-list').innerHTML=sorted.length?sorted.map((g,i)=>`
+      <div class="gs-row" style="animation-delay:${i*25}ms">
+        <span class="gs-ico">${CATS[g.cat]?.i||'📦'}</span>
+        <div>
+          <div class="gs-desc">${esc(g.desc)}</div>
+          <div class="gs-meta">${(CATS[g.cat]?.l||'Outros').toUpperCase()} · ${fmtD(g.date)}</div>
+        </div>
+        <span class="gs-val ${g.type==='income'?'in':'out'}">${g.type==='income'?'+':'−'}${fmtR(g.value)}</span>
+        <button class="delbtn" onclick="Gastos.del('${g.id}')">✕</button>
+      </div>`).join(''):`<div class="empty-state" style="text-align:center;padding:60px 0">Nenhum lançamento ainda.</div>`;
+  },
+  add(data){const a=DB.load('app_gastos');a.push({id:uid(),...data});DB.save('app_gastos',a);this.render();Dashboard.render();},
+  del(id){DB.save('app_gastos',DB.load('app_gastos').filter(x=>x.id!==id));this.render();Dashboard.render();}
+};
+
+// ─── POSTS ──────────────────────────────────────────
+const Posts={
+  off:0,
+  render(){
+    const mon=new Date();mon.setDate(mon.getDate()-mon.getDay()+this.off*7);
+    const days=Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d;});
+    const t=today();
+    $('ps-title').textContent=`${fmtD(ymd(days[0]))} → ${fmtD(ymd(days[6]))}`;
+    const posts=DB.load('app_posts');
+    const stlbl={ideia:'Ideia',pronto:'Pronto',publicado:'Publicado'};
+    $('ps-grid').innerHTML=`<div class="posts-grid">
+      ${days.map(d=>{
+        const ds=ymd(d);
+        const dp=posts.filter(p=>p.date===ds);
+        const isToday=ds===t;
+        return`<div class="post-col">
+          <div class="post-col-hd${isToday?' today':''}">
+            <div class="dn">${WD[d.getDay()]}</div>
+            <div class="dd">${p2(d.getDate())}</div>
+          </div>
+          ${dp.map(p=>`<div class="post-card ${PLATS[p.plat]?.cls||''}" onclick="Posts.cycle('${p.id}')" oncontextmenu="event.preventDefault();Posts.del('${p.id}')" title="clique p/ status · botão direito p/ apagar">
+            <div class="pp">${PLATS[p.plat]?.l||esc(p.plat)}</div>
+            <div class="pc">${esc(p.caption)}</div>
+            <div class="ps">— ${stlbl[p.status]||esc(p.status)}</div>
+          </div>`).join('')||(isToday?'<div style="font-family:var(--serif);font-style:italic;font-size:11px;color:var(--paper-5);text-align:center;margin-top:auto;padding-bottom:8px">vazio</div>':'')}
+        </div>`;
+      }).join('')}
+    </div>`;
+  },
+  prev(){this.off--;this.render();},
+  next(){this.off++;this.render();},
+  cycle(id){const p=DB.load('app_posts'),item=p.find(x=>x.id===id);if(item){const c=['ideia','pronto','publicado'];item.status=c[(c.indexOf(item.status)+1)%3];DB.save('app_posts',p);this.render();Agenda.render();toast('Status: '+item.status);}},
+  del(id){DB.save('app_posts',DB.load('app_posts').filter(x=>x.id!==id));this.render();Agenda.render();toast('Post removido');},
+  add(data){const p=DB.load('app_posts');p.push({id:uid(),status:'ideia',...data});DB.save('app_posts',p);this.render();Agenda.render();}
+};
+
+// ─── TREINOS ────────────────────────────────────────
+const Treinos={
+  render(){
+    const all=DB.load('app_treinos').slice().sort((a,b)=>b.date.localeCompare(a.date));
+    const streak=this.streak(all);
+    $('tr-streak').innerHTML=streak?`<span class="fire">🔥</span> ${streak} dia${streak!==1?'s':''} seguido${streak!==1?'s':''}`:'<span style="color:var(--paper-5)">— sem streak</span>';
+    $('tr-list').innerHTML=all.length?all.map((t,i)=>`
+      <div class="tr-card" style="animation-delay:${i*40}ms">
+        <div class="tr-date">${fmtDFull(t.date).toUpperCase()}<br>${t.date.slice(0,4)}</div>
+        <div class="tr-body">
+          <div class="grps">
+            ${(t.groups||[]).length?(t.groups||[]).map(g=>`<span class="tr-grp"><em>${esc(g)}</em></span>`).join(' '):'<span class="tr-grp" style="color:var(--paper-4)"><em>Sem grupos</em></span>'}
+          </div>
+          ${t.notes?`<div class="tr-notes">${esc(t.notes)}</div>`:''}
+        </div>
+        <button class="delbtn" onclick="Treinos.del('${t.id}')">✕</button>
+      </div>`).join(''):`<div class="empty-state" style="text-align:center;padding:80px 0">Nenhum treino registrado.<br><span style="font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.2em;color:var(--paper-5);text-transform:uppercase;display:inline-block;margin-top:8px">SUE A CAMISA — DEPOIS REGISTRA AQUI</span></div>`;
+  },
+  streak(sorted){
+    if(!sorted.length)return 0;
+    let s=0,check=new Date();check.setHours(0,0,0,0);
+    for(const t of sorted){const td=new Date(t.date+'T00:00:00');const diff=Math.round((check-td)/86400000);if(diff===0||diff===1){s++;check=td;}else break;}
+    return s;
+  },
+  add(data){const a=DB.load('app_treinos');a.push({id:uid(),...data});DB.save('app_treinos',a);this.render();Dashboard.render();Agenda.render();},
+  del(id){DB.save('app_treinos',DB.load('app_treinos').filter(x=>x.id!==id));this.render();Dashboard.render();Agenda.render();}
+};
+
+// ─── CHAT ───────────────────────────────────────────
+const Chat={
+  msgs:[],
+  init(){
+    this.msgs=JSON.parse(localStorage.getItem('app_chat')||'[]');
+    if(!this.msgs.length){
+      this.bot('Oi. Pode falar comigo em linguagem natural — eu organizo tudo nas abas certas.\n\nCRIAR\n· "reunião amanhã 14h com cliente"\n· "tarefa urgente entregar proposta"\n· "gastei 45 reais no ifood"\n· "treino hoje peito e tríceps"\n· "post instagram sexta lançamento"\n\nRECORRENTE\n· "estudar química toda terça 19h por um mês"\n· "academia toda segunda por 8 semanas"\n\nMARCAR FEITO / CANCELAR\n· "fiz a reunião com cliente"\n· "cancela reunião com fornecedor"');
+    }else this.renderAll();
+  },
+  bot(txt){this.msgs.push({from:'bot',txt,ts:Date.now()});localStorage.setItem('app_chat',JSON.stringify(this.msgs));this.renderAll();},
+  _norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();},
+  _query(t){
+    const td=today();
+    if(/o\s*q(ue|)\s+(eu\s+|)tenho|tenho.*hoje|minha\s+agenda|agenda\s+de\s+hoje/.test(t)){
+      const evs=DB.load('app_agenda').filter(e=>e.date===td).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+      const tk=DB.load('app_tasks').filter(x=>!x.done&&(!x.due||x.due<=td));
+      let m=`📅 HOJE · ${fmtDFull(td)}\n\n`;
+      m+=evs.length?`EVENTOS:\n${evs.map(e=>`· ${e.time||'—'} ${e.title}`).join('\n')}\n\n`:'EVENTOS: nenhum.\n\n';
+      m+=tk.length?`TAREFAS (${tk.length}):\n${tk.slice(0,8).map(x=>`· ${x.pri==='urgente'?'🔴 ':''}${x.title}`).join('\n')}`:'TAREFAS: tudo em dia ✓';
+      return this.bot(m);
+    }
+    if(/quanto\s+(gastei|gasto)/.test(t)){
+      const all=DB.load('app_gastos').filter(x=>x.type==='expense');
+      let arr,lbl;
+      if(/hoje/.test(t)){arr=all.filter(x=>x.date===td);lbl='Hoje';}
+      else if(/semana/.test(t)){const d=new Date();d.setDate(d.getDate()-d.getDay());const ws=ymd(d);arr=all.filter(x=>x.date>=ws);lbl='Esta semana';}
+      else{const m=td.slice(0,7);arr=all.filter(x=>x.date.slice(0,7)===m);lbl='Este mês';}
+      const tot=arr.reduce((s,x)=>s+x.value,0);
+      const byCat={};arr.forEach(x=>byCat[x.cat]=(byCat[x.cat]||0)+x.value);
+      const top=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).slice(0,3);
+      return this.bot(`💸 ${lbl}: ${fmtR(tot)} · ${arr.length} lançamentos${top.length?'\n\nTop categorias:\n'+top.map(([c,v])=>`· ${CATS[c]?.l||c}: ${fmtR(v)}`).join('\n'):''}`);
+    }
+    if(/quantas?\s+tarefas|pendentes|status|stats|resumo|sum[áa]rio/.test(t)){
+      const tk=DB.load('app_tasks');
+      const pend=tk.filter(x=>!x.done);
+      const urg=pend.filter(x=>x.pri==='urgente');
+      return this.bot(`📋 ${pend.length} pendentes · 🔴 ${urg.length} urgentes · ✓ ${tk.filter(x=>x.done).length} concluídas`);
+    }
+    if(/quantos?\s+treinos/.test(t)){
+      const d=new Date();d.setDate(d.getDate()-d.getDay());const ws=ymd(d);
+      const all=DB.load('app_treinos');
+      const wk=all.filter(x=>x.date>=ws);
+      return this.bot(`💪 ${wk.length} treinos esta semana · ${all.length} no total`);
+    }
+    return this.bot('Não entendi a pergunta. Tenta:\n· "o que tenho hoje?"\n· "quanto gastei esse mês?"\n· "quantas tarefas pendentes?"');
+  },
+  _clean(s){const stop=/\b(a|o|os|as|com|de|do|da|um|uma|para|pra|hoje|amanha|essa|esse|este|esta|minha|meu|meus|minhas)\b/gi;const raw=s.trim();const words=this._norm(s).replace(stop,'').split(/\s+/).filter(w=>w.length>2);return{raw,words};},
+  _score(title,words){const lc=this._norm(title);return words.reduce((s,w)=>s+(lc.includes(w)?w.length:0),0);},
+  send(){
+    const inp=$('ch-in'),txt=inp.value.trim();if(!txt)return;
+    inp.value='';
+    this.msgs.push({from:'user',txt,ts:Date.now()});
+    localStorage.setItem('app_chat',JSON.stringify(this.msgs));
+    this.renderAll();
+    setTimeout(()=>this.parse(txt),320);
+  },
+  parse(txt){
+    const t=txt.toLowerCase().trim();
+    const T=txt.trim();
+
+    // ─── SAUDAÇÃO ───
+    if(/^(oi|ol[áa]|e\s*a[íi]|eai|hey|hi|hello|fala\s*a[íi]|bom\s+dia|boa\s+tarde|boa\s+noite|tudo\s+bem|td\s+bem)[\s!?.,]*$/i.test(T)){
+      const g=['Oi 👋 No que posso ajudar?','Olá. Manda ver.','Fala! Pode escrever em linguagem natural — ou digita "ajuda" pra ver os comandos.','Aqui. Pronto pra organizar.'];
+      return this.bot(g[Math.floor(Math.random()*g.length)]);
+    }
+
+    // ─── AJUDA ───
+    if(/^(\?+|ajuda|help|comandos|menu|como\s+funciona|como\s+(usa|usar)|o\s*q(ue|)\s+(voc[êe]|vc|tu)\s+(faz|pode|sabe)|q(ue|)\s+(voc[êe]|vc)\s+(pode|faz)|oq?\s+vc\s+(faz|pode))/i.test(T)){
+      return this.bot(`Falo em linguagem natural. Posso:
+
+📝 CRIAR
+· tarefa entregar relatório urgente
+· reunião amanhã 14h com cliente
+· gastei 45 reais no ifood
+· treino hoje peito e tríceps
+· post instagram sexta lançamento
+
+🔁 RECORRÊNCIA
+· estudar química toda terça 19h por um mês
+· academia toda segunda por 8 semanas
+
+✓ MARCAR / CANCELAR
+· fiz a reunião de hoje
+· cancela call com fornecedor
+· terminei entregar relatório
+
+❓ CONSULTAR
+· o que tenho hoje?
+· quanto gastei esse mês?
+· quantas tarefas pendentes?
+· quantos treinos essa semana?
+
+💡 Dica: aperta "/" em qualquer aba pra focar aqui no chat.`);
+    }
+
+    // ─── CONSULTAR ───
+    if(/^(o\s*q(ue|)\s+(eu\s+|)tenho|tenho\s+(o\s*q(ue|)|algo)\s+hoje|minha\s+agenda|agenda\s+de\s+hoje|minhas\s+tarefas|quanto\s+(gastei|gasto)|quantas?\s+tarefas?|quantos?\s+treinos?|resumo|sum[áa]rio|status|stats)\b/i.test(T)){
+      return this._query(t);
+    }
+
+    // ─── MARCAR COMO FEITO (só com sinal claro de conclusão) ───
+    if(/^(j[áa]\s+fiz|fiz|feito|conclu[íi]|conclui|terminei|completei|done|marca(do|r)?\s+como\s+(feito|conclu[íi]do|done))\b/i.test(T)){
+      const q=this._clean(T.replace(/^(j[áa]\s+fiz|fiz|feito|conclu[íi]|conclui|terminei|completei|done|marca(do|r)?\s+como\s+(feito|conclu[íi]do|done))\s+/i,''));
+      if(!q.words.length)return this.bot('Marcar o quê? Diz o nome da tarefa ou evento.');
+      const tm=DB.load('app_tasks').filter(x=>!x.done).map(x=>({x,s:this._score(x.title,q.words)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s)[0];
+      if(tm){const all=DB.load('app_tasks');const it=all.find(x=>x.id===tm.x.id);it.done=true;DB.save('app_tasks',all);Tarefas.render();Dashboard.render();toast('✓ '+it.title);return this.bot(`✓ Concluído.\n— "${it.title}"`);}
+      const ev=DB.load('app_agenda').map(e=>({e,s:this._score(e.title,q.words)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s)[0];
+      if(ev){DB.save('app_agenda',DB.load('app_agenda').filter(e=>e.id!==ev.e.id));Agenda.render();Dashboard.render();toast('✓ '+ev.e.title);return this.bot(`✓ Marcado como feito (removido da agenda).\n— "${ev.e.title}"`);}
+      return this.bot(`Não achei "${q.raw}" nas tarefas ou eventos pendentes.`);
+    }
+
+    // ─── CANCELAR / REMOVER ───
+    if(/^(cancela(r)?|remove(r)?|deleta(r)?|apaga(r)?)\s/i.test(txt.trim())){
+      const q=this._clean(txt.replace(/^(cancela(r)?|remove(r)?|deleta(r)?|apaga(r)?)\s+/i,''));
+      if(!q.words.length)return this.bot('Cancelar o quê?');
+      const ev=DB.load('app_agenda').map(e=>({e,s:this._score(e.title,q.words)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s)[0];
+      if(ev){DB.save('app_agenda',DB.load('app_agenda').filter(e=>e.id!==ev.e.id));Agenda.render();Dashboard.render();toast('Cancelado: '+ev.e.title);return this.bot(`Cancelado.\n— "${ev.e.title}"`);}
+      const tm=DB.load('app_tasks').map(x=>({x,s:this._score(x.title,q.words)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s)[0];
+      if(tm){DB.save('app_tasks',DB.load('app_tasks').filter(x=>x.id!==tm.x.id));Tarefas.render();Dashboard.render();toast('Removida: '+tm.x.title);return this.bot(`Tarefa removida.\n— "${tm.x.title}"`);}
+      return this.bot(`Não achei "${q.raw}" para cancelar.`);
+    }
+
+    // ─── RECORRÊNCIA ("toda terça por um mês") ───
+    const recDay=t.match(/toda\s+(segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo)/);
+    if(recDay){
+      const dowMap={segunda:1,terca:2,'terça':2,quarta:3,quinta:4,sexta:5,'sábado':6,sabado:6,domingo:0};
+      const dow=dowMap[recDay[1]];
+      const numWord={um:1,uma:1,dois:2,duas:2,'três':3,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8};
+      const durM=t.match(/por\s+(\d+|um|uma|dois|duas|tr[êe]s|quatro|cinco|seis|sete|oito)\s+(m[êe]s(?:es)?|semana(?:s)?)/);
+      let count=4;
+      if(durM){
+        const n=/^\d+$/.test(durM[1])?parseInt(durM[1]):(numWord[durM[1]]||1);
+        count=/m[êe]s/.test(durM[2])?n*4:n;
+      }
+      const now=new Date();
+      const diff=(dow-now.getDay()+7)%7;
+      const dates=[];
+      for(let i=0;i<count;i++){const d=new Date(now);d.setDate(now.getDate()+diff+i*7);dates.push(ymd(d));}
+      const time=parseTime(txt);
+      const title=txt
+        .replace(/\b(estudar|reuni[ãa]o|reuniao|call|evento|tarefa|fazer|preciso|aula|treino|compromisso)\b/gi,'')
+        .replace(/toda\s+(segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo)/gi,'')
+        .replace(/por\s+(\d+|um|uma|dois|duas|tr[êe]s|quatro|cinco|seis|sete|oito)\s+(m[êe]s(?:es)?|semana(?:s)?)/gi,'')
+        .replace(/\d{1,2}(?::\d{2})?h/g,'')
+        .replace(/\b\d+\s*horas?\b/gi,'')
+        .replace(/\b(de|para|pra|do|da)\b/gi,' ')
+        .replace(/\s+/g,' ').trim()||'Compromisso';
+      if(time){
+        dates.forEach(d=>Agenda.add({title,date:d,time,desc:'recorrente'}));
+        toast(`✓ ${count}× ${title} agendado`);
+        return this.bot(`Programa recorrente criado.\n— "${title}"\n— ${count}× toda ${WDF[dow]} às ${time}\n— ${fmtDFull(dates[0])} → ${fmtDFull(dates[count-1])}`);
+      }else{
+        dates.forEach(d=>Tarefas.add({title,pri:'normal',due:d}));
+        toast(`✓ ${count}× ${title} criado`);
+        return this.bot(`Recorrência criada.\n— "${title}"\n— ${count} ocorrências · toda ${WDF[dow]}\n— ${fmtDFull(dates[0])} → ${fmtDFull(dates[count-1])}`);
+      }
+    }
+
+    if(/treino|treinei|academia|muscula|workout/.test(t)){
+      const gmap={peito:'Peito',costas:'Costas',ombro:'Ombros','ombros':'Ombros','bíceps':'Bíceps',biceps:'Bíceps','tríceps':'Tríceps',triceps:'Tríceps',perna:'Pernas',pernas:'Pernas','glúteo':'Glúteos',gluteo:'Glúteos',abdome:'Abdômen',abdominal:'Abdômen',cardio:'Cardio',leg:'Pernas','quadríceps':'Quadríceps',quadriceps:'Quadríceps',panturrilha:'Panturrilha'};
+      const groups=[...new Set(Object.entries(gmap).filter(([k])=>t.includes(k)).map(([,v])=>v))];
+      const date=parseDate(txt);
+      Treinos.add({date,groups,notes:txt});
+      return this.bot(`Registrado.\n— Treino · ${fmtDFull(date)}\n— ${groups.length?groups.join(' · '):'grupos não identificados'}`);
+    }
+    if(/gastei|comprei|paguei|despesa/.test(t)){
+      const value=parseVal(txt),date=parseDate(txt);
+      let cat='outros';
+      if(/ifood|restaurante|lanche|comida|pizza|sushi|almoço|jantar|café|mercado|padaria/.test(t))cat='alimentacao';
+      else if(/uber|99pop|ônibus|metro|gasolina|combustivel|estacionamento|táxi/.test(t))cat='transporte';
+      else if(/aluguel|condomínio|conta de luz|internet|água|energia|casa/.test(t))cat='casa';
+      else if(/farmácia|remédio|consulta|médico|dentista|saúde/.test(t))cat='saude';
+      else if(/cinema|netflix|spotify|jogo|bar|show|lazer/.test(t))cat='lazer';
+      const desc=txt.replace(/gastei|comprei|paguei|despesa/gi,'').replace(/r?\$?\s*\d+(?:[.,]\d{1,2})?/g,'').replace(/\b(hoje|amanhã|segunda|terça|quarta|quinta|sexta|sábado|domingo)\b/gi,'').trim()||'Gasto';
+      Gastos.add({desc,value,cat,date,type:'expense'});
+      return this.bot(`Anotado.\n— ${fmtR(value)} · ${CATS[cat].l}\n— ${fmtDFull(date)}`);
+    }
+    if(/recebi|entrada|salário|salario|renda/.test(t)){
+      const value=parseVal(txt),date=parseDate(txt);
+      const desc=txt.replace(/recebi|entrada|salário|salario|renda/gi,'').trim()||'Entrada';
+      Gastos.add({desc,value,cat:'outros',date,type:'income'});
+      return this.bot(`Entrada registrada.\n— +${fmtR(value)} · ${fmtDFull(date)}`);
+    }
+    if(/post|publicar|postar|stories|reels|conteúdo/.test(t)){
+      const date=parseDate(txt);
+      let plat='instagram';
+      if(t.includes('tiktok'))plat='tiktok';
+      else if(t.includes('twitter')||t.includes(' x '))plat='twitter';
+      else if(t.includes('linkedin'))plat='linkedin';
+      const caption=txt.replace(/post|publicar|postar|stories|reels|conteúdo/gi,'').replace(/instagram|tiktok|twitter|linkedin/gi,'').replace(/\b(hoje|amanhã|segunda|terça|quarta|quinta|sexta|sábado|domingo)\b/gi,'').trim()||'Conteúdo';
+      Posts.add({plat,caption,date});
+      return this.bot(`Post no calendário.\n— ${PLATS[plat].l} · ${fmtDFull(date)}\n— "${caption}"`);
+    }
+    // ─── DISPATCH FINAL: AGENDA vs TAREFA (heurística inteligente) ───
+    const time=parseTime(txt);
+    const hasDateKw=/\b(hoje|amanh[ãa]|segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo|dia\s+\d{1,2})\b/.test(t);
+    const hasAgendaKw=/\b(reuni[ãa]o|call|evento|compromisso|consulta|dentista|m[ée]dico|encontro|meeting|caf[ée]|almo[çc]o|jantar|happy\s*hour|agendar?|marcar?)\b/.test(t);
+    const hasTaskKw=/^(tarefa|preciso|tenho\s+que|lembrar|n[ãa]o\s+esquecer|task|anota|adicionar?|criar?\s+tarefa|coloca)\b/.test(t)||/\burgente\b/.test(t);
+    const isAgenda=hasAgendaKw||(!!time&&hasDateKw);
+
+    if(isAgenda){
+      const date=parseDate(txt);
+      const title=txt
+        .replace(/\b(reuni[ãa]o|call|evento|compromisso|consulta|dentista|m[ée]dico|encontro|meeting|caf[ée]|almo[çc]o|jantar|happy\s*hour|agendar?|marcar?)\b/gi,'')
+        .replace(/\d{1,2}(?::\d{2})?h/g,'')
+        .replace(/\b(hoje|amanh[ãa]|segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo)\b/gi,'')
+        .replace(/\bdia\s+\d{1,2}\b/gi,'')
+        .replace(/\s+/g,' ').trim()||'Evento';
+      Agenda.add({title,date,time,desc:''});
+      toast('📅 Agendado: '+title);
+      return this.bot(`Na agenda.\n— "${title}"\n— ${fmtDFull(date)}${time?` · ${time}`:''}`);
+    }
+    if(hasTaskKw){
+      let pri='normal';
+      if(/\b(urgente|urg[êe]ncia|importante|prioridade)\b/.test(t))pri='urgente';
+      else if(/\b(tranquilo|pode\s+esperar|sem\s+pressa|qualquer\s+hora)\b/.test(t))pri='tranquilo';
+      const due=parseDate(txt);
+      const title=txt
+        .replace(/^(tarefa|preciso|tenho\s+que|lembrar|n[ãa]o\s+esquecer|task|anota|adicionar?|criar?\s+tarefa|coloca)\s+/i,'')
+        .replace(/\b(urgente|urg[êe]ncia|importante|prioridade|tranquilo|pode\s+esperar|sem\s+pressa)\b/gi,'')
+        .replace(/\b(hoje|amanh[ãa]|segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo)\b/gi,'')
+        .replace(/\s+/g,' ').trim()||'Nova tarefa';
+      Tarefas.add({title,pri,due});
+      toast('📋 Tarefa criada: '+title);
+      const ic={urgente:'🔴',normal:'🟡',tranquilo:'🟢'}[pri];
+      return this.bot(`Tarefa criada.\n— ${ic} "${title}"\n— ${fmtDFull(due)}`);
+    }
+    this.bot(`Não peguei a intenção. Digita "ajuda" pra ver todos os comandos.\n\nDicas:\n· pra evento, use palavras como "reunião", "call", "almoço"\n· pra tarefa, comece com "tarefa" ou "preciso"\n· data+hora ("amanhã 14h") já vira evento`);
+  },
+  renderAll(){
+    const el=$('ch-msgs');
+    el.innerHTML=this.msgs.map(m=>`
+      <div class="msg-row" style="justify-content:${m.from==='user'?'flex-end':'flex-start'}">
+        <div class="bubble bubble-${m.from}">${esc(m.txt)}</div>
+      </div>`).join('');
+    this.scrollBot();
+  },
+  scrollBot(){const el=$('ch-msgs');if(el)el.scrollTop=el.scrollHeight;}
+};
+
+// ─── MODALS ─────────────────────────────────────────
+const MFORMS={
+  agenda:{
+    title:'Novo evento',
+    html:()=>`<div class="f-grid">
+      <div><label>Título</label><input id="f-title" type="text" placeholder="Ex: Reunião com cliente"></div>
+      <div class="f-grid-2">
+        <div><label>Data</label><input id="f-date" type="date" value="${Agenda.sel}"></div>
+        <div><label>Hora</label><input id="f-time" type="time"></div>
+      </div>
+      <div><label>Descrição</label><textarea id="f-desc" rows="2" placeholder="opcional"></textarea></div>
+      <div class="f-actions">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-v" onclick="MFORMS.agenda.submit()">Salvar →</button>
+      </div></div>`,
+    submit(){const t=$('f-title').value.trim();if(!t)return;Agenda.add({title:t,date:$('f-date').value||today(),time:$('f-time').value,desc:$('f-desc').value});closeModal();}
+  },
+  tarefa:{
+    title:'Nova tarefa',
+    html:()=>`<div class="f-grid">
+      <div><label>O que precisa ser feito?</label><input id="f-title" type="text" placeholder="Ex: Entregar relatório"></div>
+      <div class="f-grid-2">
+        <div><label>Prazo</label><input id="f-due" type="date" value="${today()}"></div>
+        <div><label>Prioridade</label><select id="f-pri">
+          <option value="urgente">Urgente</option>
+          <option value="normal" selected>Normal</option>
+          <option value="tranquilo">Tranquilo</option>
+        </select></div>
+      </div>
+      <div class="f-actions">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-v" onclick="MFORMS.tarefa.submit()">Salvar →</button>
+      </div></div>`,
+    submit(){const t=$('f-title').value.trim();if(!t)return;Tarefas.add({title:t,due:$('f-due').value,pri:$('f-pri').value});closeModal();}
+  },
+  gasto:{
+    title:'Novo lançamento',
+    html:()=>`<div class="f-grid">
+      <div><label>Descrição</label><input id="f-desc" type="text" placeholder="Ex: Almoço com a equipe"></div>
+      <div class="f-grid-2">
+        <div><label>Valor (R$)</label><input id="f-val" type="number" step="0.01" min="0" placeholder="0,00"></div>
+        <div><label>Tipo</label><select id="f-type"><option value="expense">Saída</option><option value="income">Entrada</option></select></div>
+      </div>
+      <div class="f-grid-2">
+        <div><label>Categoria</label><select id="f-cat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v.i} ${v.l}</option>`).join('')}</select></div>
+        <div><label>Data</label><input id="f-date" type="date" value="${today()}"></div>
+      </div>
+      <div class="f-actions">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-v" onclick="MFORMS.gasto.submit()">Salvar →</button>
+      </div></div>`,
+    submit(){const d=$('f-desc').value.trim();const v=parseFloat($('f-val').value);if(!d||!v)return;Gastos.add({desc:d,value:v,cat:$('f-cat').value,date:$('f-date').value,type:$('f-type').value});closeModal();}
+  },
+  post:{
+    title:'Novo post',
+    html:()=>`<div class="f-grid">
+      <div><label>Legenda / Ideia</label><textarea id="f-cap" rows="3" placeholder="Descreva o conteúdo..."></textarea></div>
+      <div class="f-grid-2">
+        <div><label>Plataforma</label><select id="f-plat">${Object.entries(PLATS).map(([k,v])=>`<option value="${k}">${v.l}</option>`).join('')}</select></div>
+        <div><label>Data</label><input id="f-date" type="date" value="${today()}"></div>
+      </div>
+      <div class="f-actions">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-v" onclick="MFORMS.post.submit()">Salvar →</button>
+      </div></div>`,
+    submit(){const c=$('f-cap').value.trim();if(!c)return;Posts.add({caption:c,plat:$('f-plat').value,date:$('f-date').value});closeModal();}
+  },
+  treino:{
+    title:'Novo treino',
+    html:()=>`<div class="f-grid">
+      <div><label>Data</label><input id="f-date" type="date" value="${today()}"></div>
+      <div>
+        <label>Grupos musculares</label>
+        <div class="grp-pool" id="grp-btns">
+          ${['Peito','Costas','Ombros','Bíceps','Tríceps','Pernas','Glúteos','Abdômen','Cardio','Panturrilha'].map(g=>`<button type="button" class="grp-btn" data-g="${g}" onclick="this.classList.toggle('on')">${g}</button>`).join('')}
+        </div>
+      </div>
+      <div><label>Observações / Exercícios</label><textarea id="f-notes" rows="3" placeholder="Ex: Supino 4×12, Rosca direta 3×10..."></textarea></div>
+      <div class="f-actions">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-v" onclick="MFORMS.treino.submit()">Salvar →</button>
+      </div></div>`,
+    submit(){const gs=[...document.querySelectorAll('#grp-btns .on')].map(b=>b.dataset.g);Treinos.add({date:$('f-date').value,groups:gs,notes:$('f-notes').value.trim()});closeModal();}
+  },
+  settings:{
+    title:'Configurações',
+    html:()=>{
+      const c=Claude.cfg();
+      return `<div class="f-grid">
+        <div style="background:var(--glass);border:1px solid var(--glass-bd);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral)">✦ Integração com Claude (opcional)</div>
+          <p style="font-size:12px;color:var(--paper-3);line-height:1.5">Habilita "Sugerir Posts" e "Resumo IA". Precisa de um Worker no Cloudflare. Veja SETUP.md.</p>
+        </div>
+        <div><label>URL do Cloudflare Worker</label><input id="f-url" type="url" placeholder="https://meu-espaco.usuario.workers.dev" value="${esc(c.url||'')}"></div>
+        <div><label>API Secret (X-API-Key)</label><input id="f-secret" type="password" placeholder="senha forte definida no Worker" value="${esc(c.secret||'')}"></div>
+        <div id="f-ping" style="font-family:var(--mono);font-size:11px;color:var(--paper-3);min-height:18px"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" onclick="MFORMS.settings.test()">Testar conexão</button>
+          <button class="btn btn-ghost" onclick="MFORMS.settings.disable()" ${c.url?'':'disabled style="opacity:.4"'}>Desligar IA</button>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--glass-bd);margin:8px 0">
+        <div style="background:rgba(226,94,78,.06);border:1px solid rgba(226,94,78,.3);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ember)">⚠ Zona de perigo</div>
+          <p style="font-size:12px;color:var(--paper-3);line-height:1.5">Apaga TODOS os dados locais (agenda, tarefas, gastos, posts, treinos, chat). Não dá pra desfazer.</p>
+          <button class="btn btn-ghost" onclick="MFORMS.settings.wipe()" style="border-color:var(--ember);color:var(--ember)">Apagar todos os dados…</button>
+        </div>
+        <div class="f-actions">
+          <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+          <button class="btn btn-v" onclick="MFORMS.settings.save()">Salvar →</button>
+        </div></div>`;
+    },
+    async test(){
+      const url=$('f-url').value.trim();const secret=$('f-secret').value.trim();
+      if(!url){$('f-ping').textContent='URL obrigatória';return;}
+      $('f-ping').textContent='Testando…';$('f-ping').style.color='var(--paper-3)';
+      Claude.set({url,secret});
+      try{await Claude.ping();$('f-ping').textContent='✓ Conectado!';$('f-ping').style.color='var(--moss)';}
+      catch(e){$('f-ping').textContent='✗ '+e.message;$('f-ping').style.color='var(--ember)';}
+    },
+    save(){
+      const url=$('f-url').value.trim();const secret=$('f-secret').value.trim();
+      if(!url||!secret){toast('Preencha URL e Secret');return;}
+      Claude.set({url,secret});toast('Configuração salva');closeModal();Dashboard.render();
+    },
+    disable(){
+      if(!confirm('Desligar IA? URL e secret serão removidos do navegador.'))return;
+      Claude.clear();toast('IA desligada');closeModal();Dashboard.render();
+    },
+    wipe(){
+      if(!confirm('APAGAR TODOS os dados? (1/2)'))return;
+      if(!confirm('Tem CERTEZA? Esta ação é irreversível. (2/2)'))return;
+      Object.keys(localStorage).filter(k=>k.startsWith('app_')).forEach(k=>localStorage.removeItem(k));
+      toast('Tudo apagado');closeModal();
+      Dashboard.render();Agenda.render();Tarefas.render();Gastos.render();Posts.render();Treinos.render();
+    }
+  },
+  gerarposts:{
+    title:'Sugerir posts (IA)',
+    html:()=>{
+      if(!Claude.enabled())return `<p style="color:var(--paper-3);line-height:1.6">Configure o Worker em ⚙️ Configurações primeiro.</p><div class="f-actions"><button class="btn btn-v" onclick="closeModal();openModal('settings')">Abrir Configurações</button></div>`;
+      return `<div class="f-grid">
+        <div><label>Plataforma</label><select id="f-plat">${Object.entries(PLATS).map(([k,v])=>`<option value="${k}">${v.l}</option>`).join('')}</select></div>
+        <div><label>Tema / contexto</label><textarea id="f-tema" rows="3" placeholder="Ex: lançamento do curso de produtividade, focado em mães empreendedoras"></textarea></div>
+        <div class="f-grid-2">
+          <div><label>Quantidade</label><select id="f-qtd"><option>3</option><option selected>5</option><option>8</option></select></div>
+          <div><label>Dia inicial</label><input id="f-date" type="date" value="${today()}"></div>
+        </div>
+        <div id="f-gen-out" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto"></div>
+        <div class="f-actions">
+          <button class="btn btn-ghost" onclick="closeModal()">Fechar</button>
+          <button class="btn btn-v" id="f-gen-btn" onclick="MFORMS.gerarposts.gen()">✨ Gerar</button>
+        </div></div>`;
+    },
+    async gen(){
+      const plat=$('f-plat').value,tema=$('f-tema').value.trim(),qtd=parseInt($('f-qtd').value);
+      if(!tema){toast('Coloca um tema primeiro');return;}
+      const btn=$('f-gen-btn');btn.textContent='Gerando…';btn.disabled=true;
+      const out=$('f-gen-out');out.innerHTML='<p style="color:var(--paper-3);font-size:12px">Pensando…</p>';
+      try{
+        const sys='Você é redator brasileiro de redes sociais. Gere legendas curtas, naturais, sem hashtags excessivas, prontas pra postar. Responda APENAS um array JSON válido no formato [{"caption":"..."}]. Nada de markdown, prefácio ou explicação.';
+        const usr=`Plataforma: ${PLATS[plat].l}. Tema: ${tema}. Gere ${qtd} legendas distintas em português brasileiro. Cada legenda com no máximo 280 caracteres.`;
+        const txt=await Claude.call(usr,sys);
+        let arr=[];
+        try{const m=txt.match(/\[[\s\S]*\]/);arr=JSON.parse(m?m[0]:txt);}catch{arr=[];}
+        if(!Array.isArray(arr)||!arr.length)throw new Error('resposta inesperada');
+        out.innerHTML=arr.map((it,i)=>`
+          <label style="background:var(--ink-2);border:1px solid var(--glass-bd);border-radius:12px;padding:12px;display:flex;gap:10px;cursor:pointer">
+            <input type="checkbox" class="gen-pick" data-i="${i}" checked style="width:auto;margin-top:3px">
+            <span style="flex:1;font-size:13px;line-height:1.5;color:var(--paper)">${esc(it.caption||'')}</span>
+          </label>`).join('')
+          +`<button class="btn btn-v" style="margin-top:6px" onclick="MFORMS.gerarposts.adicionar(${JSON.stringify(arr).replace(/"/g,'&quot;')},'${plat}','${$('f-date').value}')">Adicionar selecionados ao calendário</button>`;
+      }catch(e){out.innerHTML=`<p style="color:var(--ember);font-size:12px">Erro: ${esc(e.message)}</p>`;}
+      btn.textContent='✨ Gerar de novo';btn.disabled=false;
+    },
+    adicionar(arr,plat,startDate){
+      const idxs=[...document.querySelectorAll('.gen-pick:checked')].map(c=>+c.dataset.i);
+      if(!idxs.length){toast('Nenhuma selecionada');return;}
+      const d=new Date(startDate+'T12:00:00');
+      let added=0;
+      idxs.forEach((i,n)=>{
+        const cap=arr[i]?.caption;if(!cap)return;
+        const dd=new Date(d);dd.setDate(d.getDate()+n);
+        Posts.add({plat,caption:cap.slice(0,500),date:ymd(dd)});
+        added++;
+      });
+      toast(`✓ ${added} post${added!==1?'s':''} adicionado${added!==1?'s':''}`);
+      closeModal();Nav.go('posts');
+    }
+  }
+};
+
+function openModal(type){
+  const f=MFORMS[type];
+  $('modal-ttl').textContent=f.title;
+  $('modal-body').innerHTML=f.html();
+  $('modal-bg').classList.add('open');
+  setTimeout(()=>{const inp=$('modal-body').querySelector('input,textarea');if(inp)inp.focus();},60);
+}
+function closeModal(){$('modal-bg').classList.remove('open');}
+
+// ─── KEYBOARD SHORTCUTS ────────────────────────────
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape'){closeModal();return;}
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select')return;
+  if(e.key==='/'){e.preventDefault();Nav.go('chat');setTimeout(()=>$('ch-in')?.focus(),60);return;}
+  const map={'1':'dashboard','2':'agenda','3':'tarefas','4':'gastos','5':'posts','6':'treinos','7':'chat'};
+  if(map[e.key]){e.preventDefault();Nav.go(map[e.key]);}
+});
+
+// ─── SERVICE WORKER (PWA offline) ──────────────────
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+
+// ─── BOOT ───────────────────────────────────────────
+Nav.init();
+Chat.init();
+Tarefas.filter('hoje');
+</script>
+</body>
+</html>
